@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercice — L'assertivité | TMK Performances</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#eef7f2;padding:2rem;min-height:100vh}
+.page{background:#f4faf7;border-radius:16px;border:0.5px solid #c8dfd2;padding:1.75rem 2rem;font-family:system-ui,sans-serif;max-width:860px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.logo-row{display:flex;align-items:center;gap:8px}
+.header-tag{background:white;border:0.5px solid #c8dfd2;border-radius:20px;padding:3px 12px;font-size:12px;color:#5a7a6a}
+
+.consigne{background:white;border-radius:12px;border:0.5px solid #c8dfd2;padding:1rem 1.25rem;margin-bottom:1.5rem}
+.consigne-title{font-size:13px;font-weight:500;color:#2c7a50;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.consigne-text{font-size:13px;color:#555;line-height:1.6;margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.step{background:#f4faf7;border:0.5px solid #c8dfd2;border-radius:8px;padding:8px 10px;font-size:12px;color:#2c2c2a;line-height:1.5}
+.step-num{font-weight:500;margin-bottom:3px}
+.step-num.g{color:#2c7a50}
+.step-num.p{color:#7a3b8c}
+.step-num.b{color:#5a7a6a}
+.note-purple{background:#ede9fe;border-radius:8px;padding:8px 12px;font-size:12px;color:#6c3bb5;display:flex;align-items:flex-start;gap:6px;line-height:1.5}
+
+.sit-block{background:white;border-radius:14px;border:0.5px solid #c8dfd2;margin-bottom:1.25rem;overflow:hidden}
+.sit-header{padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:0.5px solid #e8f0ec}
+.sit-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;flex-shrink:0}
+.sit-num.s1{background:#e8f4ee;color:#2c7a50}
+.sit-num.s2{background:#ede9fe;color:#6c3bb5}
+.sit-num.s3{background:#fff4e0;color:#7a5a00}
+.sit-num.s4{background:#fde8f4;color:#8b3a6c}
+.sit-title{font-size:14px;font-weight:500;color:#1a1a1a}
+.sit-tag{margin-left:auto;font-size:11px;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.sit-tag.todo{background:#f4faf7;color:#5a7a6a;border:0.5px solid #c8dfd2}
+.sit-tag.done{background:#e8f4ee;color:#2c7a50;border:0.5px solid #b8d8c8}
+.sit-tag.corrected{background:#ede9fe;color:#6c3bb5;border:0.5px solid #c8b8e8}
+.sit-tag.personal{background:#fde8f4;color:#8b3a6c;border:0.5px solid #e8b8d4}
+
+.sit-body{padding:14px 16px}
+.sit-scenario{font-size:13px;color:#444;line-height:1.7;background:#f9fdfa;border-radius:8px;padding:10px 12px;margin-bottom:12px;border-left:3px solid #c8dfd2}
+.sit-scenario.s1{border-left-color:#4a9a72}
+.sit-scenario.s2{border-left-color:#7a3b8c}
+.sit-scenario.s3{border-left-color:#e6a817}
+.sit-scenario.s4{border-left-color:#c45a8c}
+
+.sub-label{font-size:12px;font-weight:500;color:#5a7a6a;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;margin-top:12px}
+.sub-label:first-of-type{margin-top:0}
+textarea.answer{width:100%;border:1px solid #c8dfd2;border-radius:8px;padding:10px 12px;font-size:13px;font-family:system-ui,sans-serif;color:#2c2c2a;background:#f9fdfa;outline:none;transition:border-color .2s,background .2s;resize:vertical;line-height:1.6;min-height:80px}
+textarea.answer:focus{border-color:#4a9a72;background:white}
+textarea.answer.filled{border-color:#b8d8c8;background:#f0faf5}
+
+.sit-footer{padding:10px 16px;border-top:0.5px solid #e8f0ec;display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.btn-corrige{background:#7a3b8c;color:white;border:none;border-radius:8px;padding:7px 16px;font-size:13px;font-weight:500;cursor:pointer;transition:opacity .2s,background .2s}
+.btn-corrige:hover:not([disabled]){background:#6a2f7a}
+.btn-personal{background:#c45a8c;color:white;border:none;border-radius:8px;padding:7px 16px;font-size:13px;font-weight:500;cursor:pointer;opacity:0.4;cursor:not-allowed}
+
+.corrige-block{background:#f4f0fd;border-radius:10px;border:0.5px solid #c8b8e8;padding:12px 14px;margin-top:12px;display:none}
+.corrige-block.show{display:block}
+.corrige-block-title{font-size:12px;font-weight:500;color:#6c3bb5;margin-bottom:10px;display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.05em}
+.corrige-section{margin-bottom:10px}
+.corrige-section-label{font-size:11.5px;font-weight:500;color:#7a3b8c;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.corrige-text{font-size:13px;color:#3a2a5a;line-height:1.65;background:white;border-radius:8px;padding:9px 12px;border:0.5px solid #d8c8f0}
+.corrige-tip{font-size:12px;color:#7a3b8c;background:#ede9fe;border-radius:8px;padding:8px 12px;margin-top:8px;line-height:1.55;display:flex;gap:6px;align-items:flex-start}
+.personal-note{background:#fde8f4;border-radius:10px;border:0.5px solid #e8b8d4;padding:12px 14px;margin-top:12px;font-size:13px;color:#6a2a4a;line-height:1.6;display:flex;gap:8px;align-items:flex-start}
+
+.progress-bar-wrap{margin-bottom:1.5rem}
+.progress-label{font-size:12px;color:#5a7a6a;margin-bottom:5px}
+.progress-track{background:#e0ede8;border-radius:4px;height:6px;overflow:hidden}
+.progress-fill{background:#4a9a72;height:6px;border-radius:4px;transition:width .4s}
+.progress-dots{display:flex;gap:8px;margin-top:8px}
+.pdot{display:flex;align-items:center;gap:5px;font-size:12px;color:#888}
+.pdot-circle{width:10px;height:10px;border-radius:50%;background:#e0ede8}
+.pdot-circle.active{background:#4a9a72}
+.pdot-circle.corrected{background:#7a3b8c}
+
+@media(max-width:600px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="top">
+    <div class="logo-row"><img src="data:image/png;base64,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" alt="TMK Performances" style="height:36px;width:auto"></div>
+    <span class="header-tag">GRC Jour n°1</span>
+  </div>
+
+  <div class="consigne">
+    <div class="consigne-title">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#4a9a72" stroke-width="1.3"/><path d="M8 7v5" stroke="#4a9a72" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r="1" fill="#4a9a72"/></svg>
+      Consigne &amp; mode d'emploi
+    </div>
+    <div class="consigne-text">Voici 4 situations différentes. Pour chacune d'elles, rédigez une réponse assertive pour exprimer votre position.</div>
+    <div class="steps">
+      <div class="step"><div class="step-num g">1. Lisez la situation</div>Prenez le temps de comprendre le contexte et les enjeux relationnels avant de répondre.</div>
+      <div class="step"><div class="step-num p">2. Rédigez votre réponse</div>Formulez une réponse assertive dans le champ prévu, puis cliquez sur "Voir le corrigé".</div>
+      <div class="step"><div class="step-num b">3. Progressif</div>Le corrigé de chaque situation se débloque indépendamment, dès que vous avez répondu.</div>
+    </div>
+    <div class="note-purple">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:1px"><circle cx="8" cy="8" r="7" stroke="#7a3b8c" stroke-width="1.3"/><path d="M8 7v5" stroke="#7a3b8c" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r="1" fill="#7a3b8c"/></svg>
+      La situation 4 est personnelle : elle n'a pas de corrigé type. L'exercice consiste à analyser votre propre comportement passé et à formuler ce que vous feriez aujourd'hui.
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-label" id="prog-label">0 / 3 corrigés consultés (situations 1 à 3)</div>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="progress-dots">
+      <div class="pdot"><div class="pdot-circle" id="pd1"></div>Situation 1</div>
+      <div class="pdot"><div class="pdot-circle" id="pd2"></div>Situation 2</div>
+      <div class="pdot"><div class="pdot-circle" id="pd3"></div>Situation 3</div>
+      <div class="pdot"><div class="pdot-circle" style="background:#e8b8d4"></div><span style="color:#c45a8c">Situation 4 — personnelle</span></div>
+    </div>
+  </div>
+
+  <!-- SITUATION 1 -->
+  <div class="sit-block" id="sit1">
+    <div class="sit-header">
+      <div class="sit-num s1">1</div>
+      <div class="sit-title">Le club de sport</div>
+      <span class="sit-tag todo" id="tag1">À traiter</span>
+    </div>
+    <div class="sit-body">
+      <div class="sit-scenario s1">Vous faites partie d'un club de sport depuis quelque temps. C'est toujours vous que le responsable charge de ranger le matériel à la fin de la séance. Vous pensiez que cette charge incombait au nouveau et dernier inscrit. Maintenant, vous estimez que d'autres pourraient prendre leur tour. <strong>Vous exprimez votre point de vue.</strong></div>
+      <div class="sub-label">Votre réponse assertive</div>
+      <textarea class="answer" id="ans1" placeholder="Rédigez ici votre réponse assertive…" oninput="onInput(1)"></textarea>
+      <div class="corrige-block" id="cor1">
+        <div class="corrige-block-title">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6.5" stroke="#6c3bb5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Corrigé — exemple de réponse assertive
+        </div>
+        <div class="corrige-section">
+          <div class="corrige-section-label">Exemple de formulation</div>
+          <div class="corrige-text">« Je souhaite vous faire part de quelque chose qui me tient à cœur. Depuis plusieurs séances, c'est moi qui range systématiquement le matériel. J'apprécierais que cette tâche soit partagée à tour de rôle entre tous les membres. Je pense que ce serait plus équitable pour tout le groupe. Pouvez-vous organiser une rotation ? »</div>
+        </div>
+        <div class="corrige-section">
+          <div class="corrige-section-label">Les éléments clés d'une réponse assertive ici</div>
+          <div class="corrige-text">
+            <strong style="color:#6c3bb5">Observation factuelle</strong> : "C'est moi qui range systématiquement" — décrire le fait sans accuser.<br><br>
+            <strong style="color:#6c3bb5">Expression du ressenti</strong> : "J'apprécierais…" — parler en "je" pour ne pas mettre l'autre en cause.<br><br>
+            <strong style="color:#6c3bb5">Demande concrète</strong> : Proposer une rotation — une demande précise et réaliste.<br><br>
+            <strong style="color:#6c3bb5">Ton calme et respectueux</strong> : Ni agressif, ni passif — on affirme sans attaquer.
+          </div>
+        </div>
+        <div class="corrige-tip">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" style="flex-shrink:0;margin-top:1px"><circle cx="7" cy="7" r="6" stroke="#7a3b8c" stroke-width="1.2"/><path d="M7 6.5v4" stroke="#7a3b8c" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="4.5" r=".8" fill="#7a3b8c"/></svg>
+          L'assertivité, c'est exprimer ce que l'on ressent et ce que l'on veut, sans passivité ni agressivité. La structure DESC (Décrire, Exprimer, Spécifier, Conséquences) est un excellent guide.
+        </div>
+      </div>
+    </div>
+    <div class="sit-footer">
+      <button class="btn-corrige" id="btn1" onclick="showCorrige(1)" style="opacity:0.4;cursor:not-allowed" title="Rédigez votre réponse pour débloquer le corrigé">Voir le corrigé</button>
+    </div>
+  </div>
+
+  <!-- SITUATION 2 -->
+  <div class="sit-block" id="sit2">
+    <div class="sit-header">
+      <div class="sit-num s2">2</div>
+      <div class="sit-title">L'exposé interrompu</div>
+      <span class="sit-tag todo" id="tag2">À traiter</span>
+    </div>
+    <div class="sit-body">
+      <div class="sit-scenario s2">Vous faites un exposé en classe et le professeur, réputé pinailleur, vous interrompt très souvent. Vous risquez de ne plus savoir où vous en êtes. <strong>Vous lui faites savoir.</strong></div>
+      <div class="sub-label">Votre réponse assertive</div>
+      <textarea class="answer" id="ans2" placeholder="Rédigez ici votre réponse assertive…" oninput="onInput(2)"></textarea>
+      <div class="corrige-block" id="cor2">
+        <div class="corrige-block-title">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6.5" stroke="#6c3bb5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Corrigé — exemple de réponse assertive
+        </div>
+        <div class="corrige-section">
+          <div class="corrige-section-label">Exemple de formulation</div>
+          <div class="corrige-text">« Monsieur, je comprends que vous souhaitiez apporter des précisions, et j'y suis attentif. Cependant, lorsque je suis interrompu fréquemment, je perds le fil de mon exposé et cela m'empêche de vous présenter mon travail dans les meilleures conditions. Pourriez-vous noter vos questions pour les poser à la fin ? Cela me permettrait de les traiter avec toute l'attention qu'elles méritent. »</div>
+        </div>
+        <div class="corrige-section">
+          <div class="corrige-section-label">Les éléments clés d'une réponse assertive ici</div>
+          <div class="corrige-text">
+            <strong style="color:#6c3bb5">Reconnaître l'intention</strong> : "Je comprends que vous souhaitiez apporter des précisions" — valider sans céder.<br><br>
+            <strong style="color:#6c3ab5">Exprimer l'impact</strong> : "Je perds le fil…" — parler de l'effet concret sur soi, pas attaquer la personne.<br><br>
+            <strong style="color:#6c3bb5">Proposer une alternative</strong> : Demander que les questions soient posées à la fin — constructif et respectueux.<br><br>
+            <strong style="color:#6c3bb5">Posture calme et assurée</strong> : S'adresser à une figure d'autorité sans se soumettre ni s'opposer frontalement.
+          </div>
+        </div>
+        <div class="corrige-tip">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" style="flex-shrink:0;margin-top:1px"><circle cx="7" cy="7" r="6" stroke="#7a3b8c" stroke-width="1.2"/><path d="M7 6.5v4" stroke="#7a3b8c" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="4.5" r=".8" fill="#7a3b8c"/></svg>
+          Face à une figure d'autorité, l'assertivité permet de défendre ses droits légitimes (finir son exposé) tout en respectant l'autre. Ce n'est pas de l'insolence, c'est de la confiance en soi.
+        </div>
+      </div>
+    </div>
+    <div class="sit-footer">
+      <button class="btn-corrige" id="btn2" onclick="showCorrige(2)" style="opacity:0.4;cursor:not-allowed" title="Rédigez votre réponse pour débloquer le corrigé">Voir le corrigé</button>
+    </div>
+  </div>
+
+  <!-- SITUATION 3 -->
+  <div class="sit-block" id="sit3">
+    <div class="sit-header">
+      <div class="sit-num s3">3</div>
+      <div class="sit-title">Le maire face aux citoyens</div>
+      <span class="sit-tag todo" id="tag3">À traiter</span>
+    </div>
+    <div class="sit-body">
+      <div class="sit-scenario s3">Vous êtes maire d'une petite commune et, à la suite de violents orages, l'eau potable est devenue impropre à la consommation. Des citoyens se sont réunis en comité ; ils vous informent ne pas être satisfaits des mesures que vous avez prises. <strong>Vous exprimez votre position.</strong></div>
+      <div class="sub-label">Votre réponse assertive</div>
+      <textarea class="answer" id="ans3" placeholder="Rédigez ici votre réponse assertive…" oninput="onInput(3)"></textarea>
+      <div class="corrige-block" id="cor3">
+        <div class="corrige-block-title">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6.5" stroke="#6c3bb5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Corrigé — exemple de réponse assertive
+        </div>
+        <div class="corrige-section">
+          <div class="corrige-section-label">Exemple de formulation</div>
+          <div class="corrige-text">« Je vous remercie de vous être réunis et de m'avoir fait part de vos préoccupations. Je comprends votre inquiétude face à cette situation exceptionnelle. Voici les mesures que j'ai prises dès les premières heures : [mesures concrètes]. Je reconnais que certains points auraient pu être communiqués plus rapidement, et j'en prends note. Voici ce que nous allons mettre en place dans les prochaines 48 heures pour améliorer la situation. Je reste à votre écoute pour toute question. »</div>
+        </div>
+        <div class="corrige-section">
+          <div class="corrige-section-label">Les éléments clés d'une réponse assertive ici</div>
+          <div class="corrige-text">
+            <strong style="color:#6c3bb5">Accueillir sans se défendre</strong> : Remercier le comité montre qu'on n'est pas sur la défensive.<br><br>
+            <strong style="color:#6c3bb5">Valider les émotions</strong> : "Je comprends votre inquiétude" — empathie avant explication.<br><br>
+            <strong style="color:#6c3bb5">Assumer partiellement</strong> : Reconnaître ce qui aurait pu être mieux sans se flageller — l'assertivité inclut l'auto-critique constructive.<br><br>
+            <strong style="color:#6c3bb5">Orienté solution</strong> : Terminer sur les actions concrètes à venir — maintenir la confiance par l'action.
+          </div>
+        </div>
+        <div class="corrige-tip">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" style="flex-shrink:0;margin-top:1px"><circle cx="7" cy="7" r="6" stroke="#7a3b8c" stroke-width="1.2"/><path d="M7 6.5v4" stroke="#7a3b8c" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="4.5" r=".8" fill="#7a3b8c"/></svg>
+          Dans un contexte de crise et de pression collective, l'assertivité permet de tenir sa position sans s'effondrer ni s'arc-bouter. On écoute, on reconnaît, on explique, on s'engage.
+        </div>
+      </div>
+    </div>
+    <div class="sit-footer">
+      <button class="btn-corrige" id="btn3" onclick="showCorrige(3)" style="opacity:0.4;cursor:not-allowed" title="Rédigez votre réponse pour débloquer le corrigé">Voir le corrigé</button>
+    </div>
+  </div>
+
+  <!-- SITUATION 4 -->
+  <div class="sit-block" id="sit4">
+    <div class="sit-header">
+      <div class="sit-num s4">4</div>
+      <div class="sit-title">Votre situation personnelle</div>
+      <span class="sit-tag personal" id="tag4">Réflexion personnelle</span>
+    </div>
+    <div class="sit-body">
+      <div class="sit-scenario s4">Identifiez une situation de communication <strong>professionnelle</strong> avec une autre personne, que vous regrettez aujourd'hui. En utilisant la méthode de l'assertivité, analysez ce qui s'est passé (quelle attitude, quel comportement avez-vous utilisés ?). Dites pourquoi vous avez agi de la sorte et dites ce que vous feriez aujourd'hui.</div>
+
+      <div class="sub-label">1. Décrivez la situation</div>
+      <textarea class="answer" id="ans4a" placeholder="Contexte, interlocuteur, enjeux…" oninput="onInput(4)" rows="3"></textarea>
+
+      <div class="sub-label">2. Analysez votre comportement passé</div>
+      <textarea class="answer" id="ans4b" placeholder="Quelle attitude avez-vous adoptée ? Passive, agressive, manipulatrice ? Pourquoi ?" oninput="onInput(4)" rows="3"></textarea>
+
+      <div class="sub-label">3. Formulez votre réponse assertive aujourd'hui</div>
+      <textarea class="answer" id="ans4c" placeholder="Que diriez-vous ou feriez-vous différemment ?" oninput="onInput(4)" rows="3"></textarea>
+
+      <div class="personal-note" id="personal-note" style="display:none">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:1px"><circle cx="8" cy="8" r="7" stroke="#c45a8c" stroke-width="1.3"/><path d="M8 7v5" stroke="#c45a8c" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r="1" fill="#c45a8c"/></svg>
+        <div>
+          <strong style="color:#8b3a6c">Bravo pour cette réflexion !</strong><br>
+          Il n'y a pas de corrigé type pour cette situation — chaque vécu est unique. L'essentiel est d'avoir identifié l'écart entre votre comportement passé et une posture assertive, et d'avoir formulé ce que vous feriez différemment. C'est exactement le cœur de la démarche assertive : <em>prendre conscience, comprendre, et se projeter vers un agir plus juste.</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const filled = {1:false, 2:false, 3:false, 4:false};
+const corrected = {1:false, 2:false, 3:false};
+
+function blockPaste(e){
+  e.preventDefault();
+  const ta = e.target;
+  showPasteWarning(ta);
+}
+
+function blockDrop(e){
+  e.preventDefault();
+  const ta = e.target;
+  showPasteWarning(ta);
+}
+
+function showPasteWarning(ta){
+  let warn = ta.parentElement.querySelector('.paste-warn');
+  if(!warn){
+    warn = document.createElement('div');
+    warn.className = 'paste-warn';
+    warn.style.cssText = 'font-size:11.5px;color:#8b1a1a;background:#fff0f0;border:0.5px solid #f5b8b8;border-radius:6px;padding:5px 10px;margin-top:5px;display:flex;align-items:center;gap:5px;';
+    warn.innerHTML = '<svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M6 1L1 11h10L6 1z" stroke="#8b1a1a" stroke-width="1.2" stroke-linejoin="round"/><path d="M6 5v3" stroke="#8b1a1a" stroke-width="1.2" stroke-linecap="round"/><circle cx="6" cy="9.5" r=".6" fill="#8b1a1a"/></svg> Le copier-coller est désactivé — rédigez votre réponse en utilisant votre propre formulation.';
+    ta.parentElement.appendChild(warn);
+  }
+  warn.style.display = 'flex';
+  clearTimeout(warn._timer);
+  warn._timer = setTimeout(() => { warn.style.display = 'none'; }, 3500);
+}
+
+function initAntiPaste(){
+  document.querySelectorAll('textarea.answer').forEach(ta => {
+    ta.addEventListener('paste', blockPaste);
+    ta.addEventListener('drop', blockDrop);
+    ta.addEventListener('keydown', e => {
+      if((e.ctrlKey || e.metaKey) && (e.key === 'v' || e.key === 'V')){
+        e.preventDefault();
+        showPasteWarning(ta);
+      }
+    });
+  });
+}
+
+function onInput(n){
+  if(n <= 3){
+    const val = document.getElementById('ans'+n).value.trim();
+    filled[n] = val.length > 0;
+    const btn = document.getElementById('btn'+n);
+    if(filled[n]){
+      btn.style.opacity = '1';
+      btn.style.cursor = 'pointer';
+      btn.title = '';
+      document.getElementById('ans'+n).className = 'answer filled';
+    } else {
+      btn.style.opacity = '0.4';
+      btn.style.cursor = 'not-allowed';
+      btn.title = 'Rédigez votre réponse pour débloquer le corrigé';
+      document.getElementById('ans'+n).className = 'answer';
+    }
+  } else {
+    const a = document.getElementById('ans4a').value.trim();
+    const b = document.getElementById('ans4b').value.trim();
+    const c = document.getElementById('ans4c').value.trim();
+    filled[4] = a.length > 0 || b.length > 0 || c.length > 0;
+    if(a) document.getElementById('ans4a').className='answer filled';
+    if(b) document.getElementById('ans4b').className='answer filled';
+    if(c) document.getElementById('ans4c').className='answer filled';
+    document.getElementById('personal-note').style.display = (a && b && c) ? 'flex' : 'none';
+  }
+  updateProgress();
+}
+
+function showCorrige(n){
+  if(!filled[n]) return;
+  const cor = document.getElementById('cor'+n);
+  cor.classList.add('show');
+  corrected[n] = true;
+  document.getElementById('tag'+n).textContent = 'Corrigé consulté';
+  document.getElementById('tag'+n).className = 'sit-tag corrected';
+  document.getElementById('btn'+n).textContent = 'Corrigé affiché';
+  document.getElementById('btn'+n).style.opacity = '0.5';
+  document.getElementById('btn'+n).style.cursor = 'default';
+  document.getElementById('btn'+n).onclick = null;
+  updateProgress();
+  cor.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function updateProgress(){
+  const done = [1,2,3].filter(n => corrected[n]).length;
+  document.getElementById('prog-label').textContent = done + ' / 3 corrigés consultés (situations 1 à 3)';
+  document.getElementById('prog-fill').style.width = Math.round(done/3*100) + '%';
+  [1,2,3].forEach(n => {
+    const pd = document.getElementById('pd'+n);
+    if(corrected[n]) pd.className = 'pdot-circle corrected';
+    else if(filled[n]) pd.className = 'pdot-circle active';
+    else pd.className = 'pdot-circle';
+  });
+}
+
+initAntiPaste();
+</script>
+</body>
+</html>
